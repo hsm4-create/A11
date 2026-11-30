@@ -1,186 +1,344 @@
-/* custom property */
+
 :root {
-	--accent-color: #800000;  /* could also be coded #800 */
-	--gradient-color: #f6bb73;
-
-	--light_menu: white;
-	--mid_menu: antiquewhite;
-	--dark_menu: black;
+    --accent-color: #800000;
+    --gradient-color: #f6bb73;
+    --menu-light-color: white;
+    --menu-mid-color: antiquewhite;
+    --menu-dark-color: #222;
 }
 
-/* reset */
+/* Reset */
 * {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* default styles */
+/* Default mobile-first styles */
 body {
-	font-family: Arial, Helvetica, sans-serif;
-    font-size: calc(15px + .2vw);
-	width: min(80%, 1024px);
-	line-height: 1.5;
-	margin: auto;
-	border: 2px solid var(--accent-color);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 100%;
+    line-height: 1.5;
+    width: 95%;
+    max-width: 1024px;
+    margin: 0 auto;
+    border: 2px solid var(--accent-color);
 }
+
 h1, h2, h3, p, ul {
-	padding: .25em 0;
+    padding: .25em 0;
 }
-a:hover, a:focus{
-	font-style: italic;
-	color: var(--accent-color);
-}
+
 h1 {
-	font-size: 150%;
+    font-size: 150%;
 }
+
 h2 {
-	font-size: 130%;
-	color: var(--accent-color);
+    font-size: 130%;
+    color: var(--accent-color);
 }
+
 h3 {
-	font-size: 105%;
-}
-ul {
-	margin-left: 2em;
+    font-size: 105%;
 }
 
-/* the styles for the header */
+a:hover, a:focus {
+    color: var(--accent-color);
+    font-style: italic;
+}
+
+/* Header */
 header {
-	line-height: 1.2;
-	border-bottom: 2px solid var(--accent-color);
-	background-image: linear-gradient(
-	    30deg, var(--gradient-color) 0%, white 30%, white 65%, var(--gradient-color) 100%);
-	& h2 {
-		font-size: 175%;
-		padding: .5em 0 0 0;
-	}
-	& h3 {
-		font-size: 130%;
-		font-style: italic;
-		padding-bottom: 1em;
-	}
-	& img {
-		width: clamp(40px, 15%, 80px);
-		float: left;
-		margin: .75em 1em;
-	}
+    text-align: center;
+    line-height: 1.2;
+    border-bottom: 2px solid var(--accent-color);
+    background-image: linear-gradient(
+        30deg,
+        var(--gradient-color) 0%,
+        white 30%,
+        white 65%,
+        var(--gradient-color) 100%
+    );
 }
 
-/* the styles for the main content */
-main {
-	display: flex;
-	padding: 0 1em 1em;
-	& blockquote {
-		font-style: italic;
-		padding-left: 1em;
-	}
-	& h3 + img { /* speaker images */
-		width: clamp(40px, 50%, 75px);
-		border: 4px double var(--accent-color);
-		border-radius: 10px;
-	}
+header h2 {
+    font-size: 150%;
+    padding: .5em 0 0;
 }
 
-/* the styles for the section */
-section {
-	flex-basis: 75%;
-	padding-left: .5em;
-	& img {
-		width: clamp(100px, 50%, 250px);
-		float: right;
-		margin: 0 1em .25em;
-	}
+header h3 {
+    font-size: 120%;
+    font-style: italic;
+    padding-bottom: 1em;
 }
 
-/* the styles for the aside */
-aside {
-	flex-basis: 25%;
-	padding-right: .5em;
+header img {
+    display: none;
 }
 
-/* the styles for the footer */
-footer {
-	background-color: var(--accent-color);
-	& p {
-		text-align: center;
-		color: white;
-		padding: 1em 0;
-	}
-}
-
-/* CSS class */
-.featured {
-	border-top: 2px solid var(--accent-color);
-	border-bottom: 2px solid var(--accent-color);
-	padding: .5em 0 1em;
-}
-.speaker {
-	& h1 {
-		color: var(--accent-color);
-	}
-	& h2 {
-		color: black;
-	}
-	& p {
-		padding: .5em 0; 
-	}	
-}
-.large {
-	font-size: 125%;
-}
-
-/* styles for the menu */
-.menu {
-	display: flex;
-	flex-wrap: wrap;
-	& li { 
-		flex-basis: 20%; 
-		text-align: center;
-	}
-}
-
+/* Navigation */
 .navbar {
-	clear: left;
-	background-color: var(--accent-color);
-	& a {
-		display: block;
-		padding: 1em;
-		text-decoration: none;
-		margin: 0 1px 2px;
-	}
-	& a:link, a:visited { 
-		color: var(--light_menu);
-	}
-	& a:hover, a:focus, a.current {
-		background-color: var(--mid_menu);
-		color: var(--dark_menu);
-	}
-	& ul {
-		list-style-type: none;
-		padding: 0;
-		margin: 0;
-	}
+    position: relative;
+    background-color: var(--accent-color);
+    margin: 0;
 }
 
+/* Hide checkbox */
+#menu-toggle {
+    display: none;
+}
+
+/* Hamburger button */
+.menu-btn {
+    display: block;
+    padding: .5em 1em;
+    color: white;
+    font-size: 1.8em;
+    cursor: pointer;
+    text-align: left;
+}
+
+.menu-btn::after {
+    content: "\2630";
+}
+
+/* Change hamburger to X */
+#menu-toggle:checked + .menu-btn::after {
+    content: "\2715";
+}
+
+/* Mobile navigation menu */
+.menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--accent-color);
+    width: 40%;
+    display: none;
+    list-style: none;
+    padding: 0;
+    z-index: 100;
+}
+
+#menu-toggle:checked ~ .menu {
+    display: block;
+}
+
+.menu > li {
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    color: var(--menu-light-color);
+    text-decoration: none;
+    padding: .5em 1em;
+    margin: 0 2px 2px 0;
+}
+
+.navbar a:hover,
+.navbar a:focus,
+.navbar a.current {
+    background-color: var(--menu-mid-color);
+    color: var(--menu-dark-color);
+}
+
+/* Mobile dropdown menus */
 .submenu {
-	position: relative;
-	& small { margin-left: .25em; }
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    background-color: var(--accent-color);
+    list-style: none;
+    padding: 0;
+    display: none;
+    z-index: 101;
 }
 
-.dropdown {
-	position: absolute;
-	left: 0;
-	right: 0;
-	background-color: var(--accent-color);
-	color: var(--light_menu);
-	display: none;
-	& > li a { margin: 0 2px 2px; }
+.menu > li:hover > .submenu,
+.menu > li:focus-within > .submenu {
+    display: block;
 }
 
-.submenu:hover > .dropdown {
-	display: block;
+/* Triangle after menu items with submenus */
+.menu > li:has(.submenu) > a::after {
+    content: " \25B6";
+    font-size: .7em;
 }
 
-.menu > li:first-child a { margin-left: 0; }
-.menu > li:last-child a { margin-right: 0; }
+.submenu a::after {
+    content: " \25B6";
+    font-size: .7em;
+}
+
+/* Main content - mobile layout */
+main {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 1em;
+    gap: 1em;
+}
+
+section {
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 1em;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+aside {
+    width: 100%;
+    min-width: 0;
+}
+
+aside img {
+    display: block;
+    width: 75px;
+    max-width: 100%;
+    height: auto;
+    border: 4px double var(--accent-color);
+    border-radius: 10px;
+    margin-bottom: .75em;
+}
+
+section img {
+    float: right;
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    margin: 0 0 .5em 1em;
+}
+
+section ul {
+    list-style-type: circle;
+    margin-left: 2em;
+}
+
+blockquote {
+    font-style: italic;
+    padding-left: 1em;
+}
+
+.featured {
+    border-top: 2px solid var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding: .5em 0 1em;
+}
+
+/* Speaker pages */
+.speaker h1 {
+    color: var(--accent-color);
+}
+
+.speaker h2 {
+    color: black;
+}
+
+.speaker p {
+    padding: .5em 0;
+}
+
+/* Footer */
+footer {
+    background-color: var(--accent-color);
+}
+
+footer p {
+    text-align: center;
+    color: white;
+    padding: 1em 0;
+}
+
+/* Large text */
+.large {
+    font-size: 125%;
+}
+
+/* Tablet and desktop layout */
+@media screen and (min-width: 700px) {
+
+    body {
+        width: 95%;
+    }
+
+    /* Two-column layout */
+    main {
+        flex-direction: row;
+    }
+
+    section {
+        flex: 3;
+        border-bottom: none;
+    }
+
+    aside {
+        flex: 1;
+    }
+
+    /* Full horizontal navigation */
+    .menu-btn {
+        display: none;
+    }
+
+    .menu {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        display: flex !important;
+        flex-direction: row;
+        flex-wrap: nowrap;
+    }
+
+    .menu > li {
+        flex: 1 1 20%;
+        text-align: center;
+    }
+
+    .navbar a {
+        padding: 1em;
+        margin: 0 2px 2px 0;
+    }
+
+    /* Desktop dropdowns */
+    .submenu {
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+    }
+
+    .menu > li:has(.submenu) > a::after {
+        content: " \25BC";
+    }
+
+    .submenu a::after {
+        content: "";
+    }
+}
+
+/* Larger header with logo */
+@media screen and (min-width: 900px) {
+
+    header {
+        text-align: left;
+    }
+
+    header img {
+        display: block;
+        float: left;
+        width: 80px;
+        min-width: 40px;
+        margin: .75em 1em;
+    }
+
+    header h2 {
+        font-size: 175%;
+        padding: .5em 0 0;
+    }
+
+    header h3 {
+        font-size: 130%;
+    }
+}
